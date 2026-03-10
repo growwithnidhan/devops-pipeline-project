@@ -1,0 +1,16 @@
+---
+- name: DevOps Lab Configuration
+  hosts: local
+  become: false
+
+  tasks:
+
+  - name: Create configuration file
+    file:
+      path: ~/devops_config.txt
+      state: touch
+
+  - name: Add configuration message
+    lineinfile:
+      path: ~/devops_config.txt
+      line: "Server configured using Ansible for DevOps pipeline project."
